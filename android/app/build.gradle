@@ -86,9 +86,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.avantiuhh.app'
+    namespace 'com.avantiuniversity.app'
     defaultConfig {
-        applicationId 'com.avantiuhh.app'
+        applicationId 'com.avantiuniversity.app'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

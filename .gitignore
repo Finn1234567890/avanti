@@ -9,6 +9,9 @@ dist/
 web-build/
 expo-env.d.ts
 
+/ios
+/android
+
 # Native
 *.orig.*
 *.jks
@@ -38,6 +41,11 @@ yarn-error.*
 app-example
 
 .env
+.cursor/
+
+# Build files
+.ios/
+.android/
 
 # Apple JWT
 AuthKey_993VHB72GG.p8

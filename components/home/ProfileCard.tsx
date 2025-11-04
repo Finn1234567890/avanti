@@ -531,7 +531,28 @@ export function ProfileCard({ profile, preview }: { profile: Profile, preview: b
   )
 }
 
+export const SkeletonProfileCard = () => (
+    <View style={[styles.skeletonCard]}>
+      <Text style={styles.skeletonText}>Lade Profil...</Text>
+    </View>
+  
+);
+          
+
 const styles = StyleSheet.create({
+  skeletonCard: {
+    backgroundColor: '#eee',
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 10,
+    borderRadius: 40,
+  },
+  skeletonText: {
+    color: '#999',
+    fontStyle: 'italic',
+  },  
   cardContainer: {
     height: SCREEN_HEIGHT - NAV_HEIGHT,
     paddingVertical: PADDING_VERTICAL,
@@ -765,5 +786,12 @@ const styles = StyleSheet.create({
     fontSize: 12,
     paddingRight: 3,
     fontWeight: '600',
+  },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background.primary,
+  },
+  content: {
+    flex: 1,
   },
 }) 

@@ -21,7 +21,7 @@ extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
   }
 }
 
-rootProject.name = 'Avanti UHH'
+rootProject.name = 'Avanti Uni'
 
 dependencyResolutionManagement {
   versionCatalogs {

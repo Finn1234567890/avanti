@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { useAuth } from '../../../lib/context/auth'
 import { supabase } from '../../../lib/supabase/supabase'
 import { SafeAreaWrapper } from '../../../components/SafeAreaWrapper'
-import { ProfileCard } from '../../../components/home/ProfileCard'
+import { ProfileCard, SkeletonProfileCard } from '../../../components/home/ProfileCard'
 import { LoadingView } from '../../../components/home/LoadingView'
 import { ErrorView } from '../../../components/home/ErrorView'
 import * as Haptics from 'expo-haptics'
@@ -156,6 +156,7 @@ export default function Home() {
         })
       )
 
+      console.log(pageProfiles.length === PROFILES_PER_PAGE)
       setHasMore(pageProfiles.length === PROFILES_PER_PAGE)
       
       if (pageNumber === 0) {
@@ -182,6 +183,12 @@ export default function Home() {
     setPage(0)
     initializeProfiles()
   }
+
+  const flatListRef = useRef<FlatList>(null);
+
+  const scrollToTop = () => {
+    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
+  };
 
   const onViewableItemsChanged = useCallback(({ viewableItems }: { viewableItems: ViewToken[] }) => {
     if (viewableItems.length > 0) {
@@ -256,6 +263,7 @@ export default function Home() {
       <View style={styles.container}>
         <View style={styles.content}>
           <FlatList
+            ref={flatListRef}
             data={profiles}
             keyExtractor={(item) => item['P-ID'] || ''}
             renderItem={({ item, index }) => (
@@ -264,6 +272,30 @@ export default function Home() {
                 preview={false}
               />
             )}
+            ListFooterComponent={() => {
+              if (hasMore) {
+                return (
+                  <View style={styles.footer}>
+                    <SkeletonProfileCard />
+                  </View>
+                );
+              } else {
+                return (
+                  <View style={styles.noMore}>
+                    <Ionicons name="walk-outline" size={128} color="#ccc" style={styles.noMoreIcon} />
+
+                    <Text style={styles.endText}>
+                      Teile Avanti mit anderen, sodass die Plattform wachsen kann.
+                    </Text>
+
+                    <TouchableOpacity style={styles.restartButton} onPress={scrollToTop}>
+                      <Ionicons name="arrow-up" size={20} style={{ marginRight: 8, color: 'white'}} />
+                      <Text style={styles.restartButtonText}>Zum Anfang</Text>
+                    </TouchableOpacity>
+                  </View>
+                );
+              }
+            }}
             pagingEnabled
             snapToInterval={SCREEN_HEIGHT - SNAP_HEIGHT}
             decelerationRate="fast"
@@ -279,8 +311,7 @@ export default function Home() {
                 tintColor={colors.accent.primary}
               />
             }
-          />
-          
+          />    
           {shouldShowTutorial && (
             <TutorialOverlay onDismiss={handleDismissTutorial} />
           )}
@@ -289,6 +320,7 @@ export default function Home() {
     </SafeAreaWrapper>
   )
 }
+
 
 const styles = StyleSheet.create({
   container: {
@@ -330,8 +362,65 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: colors.text.primary,
+    color: colors.text.secondary,
     textAlign: 'center',
     lineHeight: 24,
+  },
+  endText: {
+    paddingVertical: 10,
+    fontSize: 20,
+    paddingHorizontal: 20,
+    color: colors.text.secondary,
+    textAlign: 'center',
+    lineHeight: 24,
+    fontWeight: 'bold'
+  },
+  noMore: {
+    height: 600,
+    paddingVertical: 70,
+    paddingHorizontal: 10, 
+    alignItems: 'center',
+  },
+  footer: {
+    paddingVertical: 20,
+    paddingHorizontal: 10, 
+    alignItems: 'center',
+  },
+  skeletonCard: {
+    height: 300,
+    width: '90%',
+    backgroundColor: '#eee',
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  skeletonText: {
+    color: '#999',
+    fontStyle: 'italic',
+  },  
+  noMoreIcon: {
+    marginBottom: 12,
+  },
+  secondaryText: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'center',
+    marginBottom: 16,
+    lineHeight: 20,
+  },
+  restartButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 20,
+    backgroundColor: colors.accent.primary, 
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 24,
+    elevation: 3,
+  },
+  restartButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
   },
 }) 

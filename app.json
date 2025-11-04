@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Avanti UHH",
+    "name": "Avanti Uni",
     "slug": "avanti",
     "version": "1.2.3",
     "scheme": "avanti",
@@ -28,24 +28,25 @@
         "NSPhotoLibraryUsageDescription": "Avanti needs photo library access to let you choose profile pictures",
         "NSPhotoLibraryAddUsageDescription": "Avanti needs access to save photos"
       },
-      "config": {
-        "usesAppleSignIn": true
-      },
       "icon": "./assets/images/icons/avanti-icon-new.png",
       "appleTeamId": "L94BT84S6K"
     },
-    "assets": [
-      "./assets/images/*"
-    ],
     "experiments": {
-      "tsconfigPaths": true,
-      "newArchEnabled": true
+      "tsconfigPaths": true
     },
     "android": {
       "permissions": [
-        "android.permission.RECORD_AUDIO"
+        "READ_MEDIA_IMAGES",
+        "INTERNET"
       ],
-      "package": "com.avantiuhh.app"
-    }
+      "package": "com.avantiuniversity.app",
+      "versionCode": 1
+    },
+    "extra": {
+      "eas": {
+        "projectId": "20baffb7-08da-4db1-8ff0-852cef6afcc5"
+      }
+    },
+    "owner": "finn1234567890"
   }
 }
